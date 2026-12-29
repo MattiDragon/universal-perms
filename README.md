@@ -35,18 +35,18 @@ They should cover all permissions checks that aren't already covered.
 
 ## Note on permission syntax
 With the introduction of a permissions api into Fabric API, the syntax of UniversalPerms permissions has changed.
-All permission nodes are now in the form of identifiers, as use elsewhere in Minecraft.
+All permission nodes are now in the form of identifiers, as used elsewhere in Minecraft.
 This change occurred during the 26.2 update. On versions before that, replace the `:` and `/` in all permission nodes with a `.`.
 
-Also note that LuckPerms interprets identifier permission names somewhat weirdly: LuckPerms replaces the `:` with a `.`.
-This means that for example `universal_perms:use/help` becomes `universal_perms.use/help`.
+Also note that LuckPerms interprets identifier permission names somewhat weirdly: LuckPerms replaces the `:` and `/` with a `.`.
+This means that for example `universal_perms:use/help` becomes `universal_perms.use.help`.
 
 ## Pitfalls and Quirks
 1. The `view` permission has power over the `use` one when it comes to sending the client the available commands. This means that you can create scenarios where a command is visible, but unusable.
 2. Commands that are aliases to other commands behave weirdly when their target is forbidden/hidden, but they are visible. Here is a list of vanilla aliases to watch out for:
     * `tell` and `w` redirect to `msg`
     * `tp` redirects to `teleport`
-    * `xp` redirects to `experiance`
+    * `xp` redirects to `experience`
     * `tm` redirects to `teammsg`
 3. Compatibility with other mods isn't guaranteed if the other mods add their commands later than usual or mess with their requirements after universal perms does.
 4. Many of the misc permissions don't work without modifications to the client, or higher reported permission levels.

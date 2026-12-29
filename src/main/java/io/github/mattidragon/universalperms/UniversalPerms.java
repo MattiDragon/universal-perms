@@ -6,7 +6,8 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.util.TriState;
+import net.fabricmc.fabric.api.permission.v1.PermissionContext;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -16,7 +17,6 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
-@SuppressWarnings("UnstableApiUsage")
 public class UniversalPerms implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(UniversalPerms.class);
 
@@ -29,7 +29,13 @@ public class UniversalPerms implements ModInitializer {
             LOGGER.info("Applied cursed permissions!");
         });
         // Use every misc permission once, so that luckperms knows about them for the editor
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> ModPermissions.usePermissions(server.createCommandSourceStack()));
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            var commandSource = server.createCommandSourceStack();
+            // This could theoretically be null if the server doesn't have an overworld
+            if (commandSource != null) {
+                ModPermissions.usePermissions(commandSource);
+            }
+        });
     }
 
     private static void alterNode(CommandNode<CommandSourceStack> node, Deque<String> location, Map<CommandNode<CommandSourceStack>, String> visited) {
@@ -48,7 +54,14 @@ public class UniversalPerms implements ModInitializer {
 
         var permission = createPermission("use", location);
         var requirement = node.getRequirement();
-        ((CommandNodeAccess)node).setRequirement((CommandSourceStack source) -> (source.getEntity() == null ? TriState.DEFAULT : source.checkPermission(permission)).orElseGet(() -> requirement.test(source)));
+        ((CommandNodeAccess)node).setRequirement(PermissionPredicates.custom(
+                (context) -> context.checkPermission(permission)
+                        .orElseGet(() -> requirement.test(Objects.requireNonNull( // This should never be hit, as the command source stack should always have itself in the permission context
+                                context.get(PermissionContext.COMMAND_SOURCE_STACK),
+                                "Permission context is missing command source stack!"
+                        ))),
+                false // This should never be hit, as the command source stack is always a permission context
+        ));
 
         node.getChildren().forEach(child -> alterNode(child, location, visited));
 

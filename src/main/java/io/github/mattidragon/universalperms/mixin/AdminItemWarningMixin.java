@@ -9,7 +9,6 @@ import net.minecraft.world.item.SpawnEggItem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@SuppressWarnings("UnstableApiUsage")
 @Mixin({BlockItem.class, SpawnEggItem.class})
 public class AdminItemWarningMixin {
     @ModifyExpressionValue(method = "shouldPrintOpWarning", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/permissions/PermissionSet;hasPermission(Lnet/minecraft/server/permissions/Permission;)Z"))

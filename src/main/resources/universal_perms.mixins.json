@@ -6,7 +6,7 @@
   "mixins": [
     "AdminItemWarningMixin",
     "CommandNodeAccess",
-    "CommandsMixin",
+    "SuggestionBoxMixin",
     "PlayerManagerMixin",
     "PlayerMixin",
     "ServerGamePacketListenerImplMixin"

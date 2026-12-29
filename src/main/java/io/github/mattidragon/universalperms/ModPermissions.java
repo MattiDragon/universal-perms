@@ -4,7 +4,6 @@ import net.fabricmc.fabric.api.permission.v1.PermissionNode;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.Identifier;
 
-@SuppressWarnings("UnstableApiUsage")
 public class ModPermissions {
     public static final Identifier QUERY_BLOCK_NBT = Identifier.fromNamespaceAndPath("universal_perms", "misc/query_block_nbt");
     public static final Identifier QUERY_ENTITY_NBT = Identifier.fromNamespaceAndPath("universal_perms", "misc/query_entity_nbt");

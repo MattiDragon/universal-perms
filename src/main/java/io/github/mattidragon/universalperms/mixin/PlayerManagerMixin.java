@@ -11,7 +11,6 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import java.util.Optional;
 
-@SuppressWarnings("UnstableApiUsage")
 @Mixin(PlayerList.class)
 public abstract class PlayerManagerMixin {
     @ModifyArg(method = "sendPlayerPermissionLevel(Lnet/minecraft/server/level/ServerPlayer;)V",
